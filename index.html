@@ -1374,6 +1374,69 @@
       box-shadow: 0 0 12px rgba(212, 178, 111, 0.25);
     }
 
+    .cv-dropdown-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .cv-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 0.45rem);
+      right: 0;
+      min-width: 195px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 30px var(--shadow-color);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: all var(--transition-fast);
+    }
+
+    .cv-dropdown-wrapper.hero-cv .cv-dropdown-menu {
+      right: auto;
+      left: 0;
+    }
+
+    .cv-dropdown-wrapper.open .cv-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .cv-dropdown-item {
+      padding: 0.65rem 0.95rem;
+      font-family: var(--font-heading);
+      font-size: 0.58rem;
+      letter-spacing: 0.16em;
+      color: var(--antique-paper);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-hairline);
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .cv-dropdown-item:last-child {
+      border-bottom: none;
+    }
+
+    .cv-dropdown-item:hover {
+      background: var(--gold-muted);
+      color: var(--gold-bright);
+    }
+
+    .cv-lang-badge {
+      font-size: 0.52rem;
+      color: var(--gold-leaf);
+      border: 1px solid var(--border-hairline);
+      padding: 0.1rem 0.35rem;
+    }
+
     /* Reading Room */
     .reading-room-card {
       background: var(--bg-card);
@@ -1548,6 +1611,94 @@
     .toast-msg.show {
       opacity: 1;
       transform: translateY(0);
+    }
+    .footer-museum-directory {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .footer-social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      width: 100%;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .footer-social-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .footer-social-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .museum-social-plaque {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: left;
+      transition: all var(--transition-fast);
+      box-shadow: 0 4px 12px var(--shadow-color);
+    }
+
+    .museum-social-plaque:hover {
+      border-color: var(--gold-bright);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .social-plaque-emblem {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-frame);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+
+    .social-plaque-meta {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      min-width: 0;
+    }
+
+    .social-plaque-title {
+      font-family: var(--font-heading);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      color: var(--antique-paper);
+    }
+
+    .social-plaque-sub {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--stone-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .social-plaque-arrow {
+      font-family: var(--font-heading);
+      font-size: 0.7rem;
+      color: var(--gold-leaf);
     }
 
     /* Curator AI Modal & Trigger */
@@ -1815,7 +1966,7 @@
   <!-- Top Navigation Bar -->
   <header class="museum-nav">
     <a href="#" class="museum-logo">
-      <span>ABDUUUDEV</span>
+      <span>Abderrazzaq Jalil</span>
     </a>
 
     <div class="nav-center-group">
@@ -1829,9 +1980,21 @@
     </div>
 
     <div class="nav-meta-controls">
-      <a href="cv abderrazzaq.pdf" target="_blank" rel="noopener noreferrer" class="toggle-pill-btn" id="nav-cv-btn">
-        <span data-i18n="nav_cv">CV</span> ↗
-      </a>
+      <div class="cv-dropdown-wrapper" id="nav-cv-dropdown">
+        <button type="button" class="toggle-pill-btn cv-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+          <span data-i18n="nav_cv">CV</span> ▾
+        </button>
+        <div class="cv-dropdown-menu" role="menu">
+          <a href="en_cv_abderrazzaq.pdf" target="_blank" rel="noopener noreferrer" class="cv-dropdown-item" role="menuitem">
+            <span data-i18n="cv_en">ENGLISH VERSION</span>
+            <span class="cv-lang-badge">EN ↗</span>
+          </a>
+          <a href="cv_fr_abderrazzaq.pdf" target="_blank" rel="noopener noreferrer" class="cv-dropdown-item" role="menuitem">
+            <span data-i18n="cv_fr">VERSION FRANÇAISE</span>
+            <span class="cv-lang-badge">FR ↗</span>
+          </a>
+        </div>
+      </div>
       <button class="toggle-pill-btn" id="theme-toggle-btn" aria-label="Toggle Theme">
         <span id="theme-label">MODE DARK</span>
       </button>
@@ -1859,8 +2022,22 @@
 
         <div class="hero-actions">
           <a href="#room-works" class="action-btn-primary" data-i18n="btn_explore">EXPLORE EXHIBITS</a>
-          <a href="cv abderrazzaq.pdf" target="_blank" rel="noopener noreferrer" class="action-btn-secondary" data-i18n="btn_cv">VIEW CV ↗</a>
-          <a href="#room-ledger" class="action-btn-secondary" data-i18n="btn_ledger">GUEST LEDGER</a>
+          <div class="cv-dropdown-wrapper hero-cv" id="hero-cv-dropdown">
+            <button type="button" class="action-btn-secondary cv-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+              <span data-i18n="btn_cv">VIEW CV</span> ▾
+            </button>
+            <div class="cv-dropdown-menu" role="menu">
+              <a href="en_cv_abderrazzaq.pdf" target="_blank" rel="noopener noreferrer" class="cv-dropdown-item" role="menuitem">
+                <span data-i18n="cv_en">ENGLISH VERSION</span>
+                <span class="cv-lang-badge">EN ↗</span>
+              </a>
+              <a href="cv_fr_abderrazzaq.pdf" target="_blank" rel="noopener noreferrer" class="cv-dropdown-item" role="menuitem">
+                <span data-i18n="cv_fr">VERSION FRANÇAISE</span>
+                <span class="cv-lang-badge">FR ↗</span>
+              </a>
+            </div>
+          </div>
+          <a href="#room-ledger" class="action-btn-secondary" data-i18n="btn_ledger">CORRESPONDENCE</a>
         </div>
       </div>
 
@@ -2223,58 +2400,67 @@
   </section>
 
   <!-- VISITOR LEDGER & CONTACT FOOTER -->
-  <footer class="museum-room" id="room-ledger" style="padding-top: 4rem; padding-bottom: 3rem; border-top: 1px solid var(--border-hairline);">
-    <div class="footer-split-grid reveal-on-scroll">
-      
-      <!-- Left Column -->
-      <div class="footer-left-col">
-        <span class="room-number-tag" data-i18n="room5_tag">THE VISITOR LEDGER</span>
-        <h2 style="font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--antique-paper);" data-i18n="room5_title">Correspondence &amp; Social Links</h2>
-        <p style="font-size: 0.9rem; color: var(--stone-muted); margin-bottom: 1.5rem; max-width: 380px;" data-i18n="footer_sub">
-          Available for software engineering opportunities, AI collaborations, and technical discussions.
-        </p>
+  <footer class="museum-room" id="room-ledger">
+    <div class="footer-museum-directory reveal-on-scroll">
+      <span class="room-number-tag" data-i18n="footer_tag">GALLERY DIRECTORY</span>
+      <h2 style="font-family: var(--font-heading); font-size: 1.35rem; letter-spacing: 0.14em;" data-i18n="footer_title">CORRESPONDENCE &amp; SOCIAL LINKS</h2>
 
-        <div class="footer-social-links">
-          <a href="https://linkedin.com/in/abderrazzaq-jalil" target="_blank" rel="noopener noreferrer" class="social-link-btn">
-            <span>💼</span> <span data-i18n="social_linkedin">LINKEDIN</span> ↗
-          </a>
-          <a href="https://github.com/Abduuuuur" target="_blank" rel="noopener noreferrer" class="social-link-btn">
-            <span>💻</span> <span data-i18n="social_github">GITHUB</span> ↗
-          </a>
-          <a href="mailto:abderrazzaqjalil@gmail.com" class="social-link-btn">
-            <span>✉</span> <span data-i18n="social_email">EMAIL</span> ↗
-          </a>
-          <a href="cv abderrazzaq.pdf" target="_blank" rel="noopener noreferrer" class="social-link-btn">
-            <span>📄</span> <span data-i18n="social_resume">RESUME / CV</span> ↗
-          </a>
-        </div>
+      <div class="footer-social-grid">
+        <a href="https://www.linkedin.com/in/abderrazzaq-jalil/" target="_blank" rel="noopener noreferrer" class="museum-social-plaque">
+          <span class="social-plaque-emblem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </span>
+          <span class="social-plaque-meta">
+            <span class="social-plaque-title">LINKEDIN</span>
+            <span class="social-plaque-sub">Professional Network</span>
+          </span>
+          <span class="social-plaque-arrow">↗</span>
+        </a>
 
-        <div style="margin-top: 2.5rem; font-family: var(--font-heading); font-size: 0.58rem; letter-spacing: 0.22em; color: var(--stone-dim);">
-          ABDERRAZZAQ JALIL &bull; MMXXVI &bull; AMIENS, FRANCE
-        </div>
+        <a href="https://github.com/Abduuuuur" target="_blank" rel="noopener noreferrer" class="museum-social-plaque">
+          <span class="social-plaque-emblem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </span>
+          <span class="social-plaque-meta">
+            <span class="social-plaque-title">GITHUB</span>
+            <span class="social-plaque-sub" data-i18n="social_github_sub">Source Code &amp; Repositories</span>
+          </span>
+          <span class="social-plaque-arrow">↗</span>
+        </a>
+
+        <a href="mailto:abderrazzaqjalil@gmail.com" class="museum-social-plaque">
+          <span class="social-plaque-emblem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </span>
+          <span class="social-plaque-meta">
+            <span class="social-plaque-title">DIRECT EMAIL</span>
+            <span class="social-plaque-sub">abderrazzaqjalil@gmail.com</span>
+          </span>
+          <span class="social-plaque-arrow">↗</span>
+        </a>
+
+        <a href="en_cv_abderrazzaq.pdf" target="_blank" class="museum-social-plaque">
+          <span class="social-plaque-emblem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </span>
+          <span class="social-plaque-meta">
+            <span class="social-plaque-title" data-i18n="social_resume_en">CURRICULUM VITAE (EN)</span>
+            <span class="social-plaque-sub" data-i18n="social_resume_en_sub">English PDF Dossier</span>
+          </span>
+          <span class="social-plaque-arrow">↗</span>
+        </a>
+
+        <a href="cv_fr_abderrazzaq.pdf" target="_blank" class="museum-social-plaque">
+          <span class="social-plaque-emblem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </span>
+          <span class="social-plaque-meta">
+            <span class="social-plaque-title" data-i18n="social_resume_fr">CURRICULUM VITAE (FR)</span>
+            <span class="social-plaque-sub" data-i18n="social_resume_fr_sub">Dossier PDF Français</span>
+          </span>
+          <span class="social-plaque-arrow">↗</span>
+        </a>
       </div>
-
-      <!-- Right Column -->
-      <div class="footer-right-col">
-        <div class="ledger-container">
-          <form class="ledger-form" id="ledger-form" onsubmit="event.preventDefault(); window.app.submitLedger();">
-            <div class="form-group">
-              <label class="form-label" data-i18n="lbl_name">YOUR NAME</label>
-              <input type="text" class="form-input" required placeholder="e.g. Alan Turing">
-            </div>
-            <div class="form-group">
-              <label class="form-label" data-i18n="lbl_email">EMAIL ADDRESS</label>
-              <input type="email" class="form-input" required placeholder="name@domain.com">
-            </div>
-            <div class="form-group">
-              <label class="form-label" data-i18n="lbl_msg">CORRESPONDENCE</label>
-              <textarea class="form-textarea" required placeholder="Write a brief message or opportunity proposal..."></textarea>
-            </div>
-            <button type="submit" class="seal-btn" style="width: 100%;" data-i18n="btn_submit">SEAL &amp; DISPATCH</button>
-          </form>
-        </div>
-      </div>
-
     </div>
   </footer>
 
@@ -2383,6 +2569,13 @@
         lbl_email: "EMAIL ADDRESS",
         lbl_msg: "CORRESPONDENCE",
         btn_submit: "SEAL & DISPATCH",
+        footer_tag: "GALLERY DIRECTORY",
+        footer_title: "CORRESPONDENCE & SOCIAL LINKS",
+        social_github_sub: "Source Code & Repositories",
+        social_resume_en: "CURRICULUM VITAE (EN)",
+        social_resume_en_sub: "English PDF Dossier",
+        social_resume_fr: "CURRICULUM VITAE (FR)",
+        social_resume_fr_sub: "Dossier PDF Français",
         btn_github: "VIEW CODE ON GITHUB ↗",
         btn_schematic: "SCHEMATIC",
         btn_enlarge: "ENLARGE",
@@ -2494,6 +2687,13 @@
         lbl_name: "VOTRE NOM",
         lbl_email: "ADRESSE EMAIL",
         lbl_msg: "CORRESPONDENCE",
+        footer_tag: "RÉPERTOIRE DE LA GALERIE",
+        footer_title: "CORRESPONDANCE & LIENS SOCIAUX",
+        social_github_sub: "Code Source & Dépôts",
+        social_resume_en: "CURRICULUM VITAE (EN)",
+        social_resume_en_sub: "Dossier PDF Anglais",
+        social_resume_fr: "CURRICULUM VITAE (FR)",
+        social_resume_fr_sub: "Dossier PDF Français",
         btn_submit: "SCELLER & ENVOYER",
         btn_github: "VOIR LE CODE SUR GITHUB ↗",
         btn_schematic: "SCHÉMA",
@@ -3244,6 +3444,33 @@
       }
 
       initEvents() {
+        document.querySelectorAll('.cv-dropdown-wrapper').forEach(wrapper => {
+          const trigger = wrapper.querySelector('.cv-dropdown-trigger');
+          if (!trigger) return;
+          trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = wrapper.classList.contains('open');
+            document.querySelectorAll('.cv-dropdown-wrapper').forEach(w => {
+              w.classList.remove('open');
+              const t = w.querySelector('.cv-dropdown-trigger');
+              if (t) t.setAttribute('aria-expanded', 'false');
+            });
+            if (!isOpen) {
+              wrapper.classList.add('open');
+              trigger.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.cv-dropdown-wrapper')) {
+            document.querySelectorAll('.cv-dropdown-wrapper').forEach(w => {
+              w.classList.remove('open');
+              const t = w.querySelector('.cv-dropdown-trigger');
+              if (t) t.setAttribute('aria-expanded', 'false');
+            });
+          }
+        });
         document.getElementById('theme-toggle-btn').addEventListener('click', () => this.toggleTheme());
 
         document.getElementById('lang-toggle-btn').addEventListener('click', () => {
